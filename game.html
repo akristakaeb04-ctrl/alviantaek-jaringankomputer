@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Mencocokkan Istilah - Jaringan Komputer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #E7F2EF;
+      color: #19183B;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #708993;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    nav ul li a:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    /* CONTENT SECTION */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(180deg, #E7F2EF 0%, #A1C2BD 80%);
+      color: #19183B;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #19183B;
+      margin-bottom: 30px;
+    }
+
+    .game-container {
+      max-width: 1000px;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .instructions {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #2c2c4a;
+    }
+
+    .game-area {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 20px;
+    }
+
+    .column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      background-color: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .item:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    .item.selected {
+      background-color: #708993;
+      color: white;
+    }
+
+    .item.correct {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .item.incorrect {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .score {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #708993;
+      color: #fff;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #19183B;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .content h1 {
+        font-size: 36px;
+      }
+
+      .game-container {
+        padding: 20px;
+      }
+
+      .game-area {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🌐 Jaringan Komputer</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tujuan.html">Tujuan Pembelajaran</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="game.html">Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENT SECTION -->
+  <section class="content">
+    <h1>Game Mencocokkan Istilah</h1>
+    <p>Cocokkan istilah jaringan komputer dengan definisinya. Klik istilah lalu klik definisi yang sesuai!</p>
+    <div class="game-container">
+      <div class="instructions">
+        Klik pada istilah di kolom kiri, lalu klik definisi di kolom kanan untuk mencocokkannya. Jika benar, akan hijau; jika salah, merah.
+      </div>
+      <div class="game-area">
+        <div class="column" id="terms">
+          <div class="item" data-match="lan">LAN</div>
+          <div class="item" data-match="wan">WAN</div>
+          <div class="item" data-match="man">MAN</div>
+          <div class="item" data-match="pan">PAN</div>
+          <div class="item" data-match="wlan">WLAN</div>
+          <div class="item" data-match="vpn">VPN</div>
+          <div class="item" data-match="dns">DNS</div>
+          <div class="item" data-match="tcpip">TCP/IP</div>
+        </div>
+        <div class="column" id="definitions">
+          <div class="item" data-match="wan">Jaringan yang mencakup area luas, seperti internet global</div>
+          <div class="item" data-match="lan">Jaringan lokal yang mencakup area kecil, seperti rumah atau kantor</div>
+          <div class="item" data-match="man">Jaringan yang mencakup area metropolitan atau kota</div>
+          <div class="item" data-match="pan">Jaringan pribadi yang mencakup area sangat kecil, seperti perangkat wearable</div>
+          <div class="item" data-match="wlan">Jaringan lokal nirkabel</div>
+          <div class="item" data-match="vpn">Jaringan pribadi virtual untuk koneksi aman melalui internet</div>
+          <div class="item" data-match="dns">Sistem untuk mengubah nama domain menjadi alamat IP</div>
+          <div class="item" data-match="tcpip">Protokol utama untuk komunikasi data di internet</div>
+        </div>
+      </div>
+      <div class="score" id="score">Skor: 0/8</div>
+      <button class="btn" onclick="resetGame()">Reset Game</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Alvian Taek (23111065)
+  </footer>
+
+  <script>
+    let selectedTerm = null;
+    let score = 0;
+    const totalMatches = 8;
+
+    document.querySelectorAll('.item').forEach(item => {
+      item.addEventListener('click', function() {
+        if (this.classList.contains('correct') || this.classList.contains('incorrect')) return; // Already matched
+
+        if (selectedTerm === null) {
+          // Select term
+          selectedTerm = this;
+          this.classList.add('selected');
+        } else {
+          // Try to match definition
+          if (selectedTerm.dataset.match === this.dataset.match) {
+            // Correct match
+            selectedTerm.classList.remove('selected');
+            selectedTerm.classList.add('correct');
+            this.classList.add('correct');
+            score++;
+          } else {
+            // Incorrect match
+            selectedTerm.classList.remove('selected');
+            selectedTerm.classList.add('incorrect');
+            this.classList.add('incorrect');
+            setTimeout(() => {
+              selectedTerm.classList.remove('incorrect');
+              this.classList.remove('incorrect');
+            }, 1000); // Reset after 1 second
+          }
+          selectedTerm = null;
+        }
+        document.getElementById('score').textContent = `Skor: ${score}/${totalMatches}`;
+      });
+    });
+
+    function resetGame() {
+      score = 0;
+      selectedTerm = null;
+      document.getElementById('score').textContent = `Skor: 0/${totalMatches}`;
+      document.querySelectorAll('.item').forEach(item => {
+        item.classList.remove('selected', 'correct', 'incorrect');
+      });
+    }
+  </script>
+
+</body>
+</html>

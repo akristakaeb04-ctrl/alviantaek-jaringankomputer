@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis - Jaringan Komputer dan Internet Kelas XII</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #E7F2EF;
+      color: #19183B;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #708993;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    nav ul li a:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    /* CONTENT SECTION */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(180deg, #E7F2EF 0%, #A1C2BD 80%);
+      color: #19183B;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #19183B;
+      margin-bottom: 30px;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      text-align: left;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .question {
+      display: none; /* Hidden by default */
+    }
+
+    .question.active {
+      display: block;
+    }
+
+    .question h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      background-color: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 16px;
+    }
+
+    .option:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    .option.correct {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .option.incorrect {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .score {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #708993;
+      color: #fff;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    .next-btn {
+      display: none; /* Hidden until answered */
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #19183B;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .content h1 {
+        font-size: 36px;
+      }
+
+      .quiz-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🌐 Jaringan Komputer</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tujuan.html">Tujuan Pembelajaran</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="game.html">Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENT SECTION -->
+  <section class="content">
+    <h1>Kuis Interaktif</h1>
+    <p>Jawab soal satu per satu. Klik pada opsi untuk melihat apakah jawaban Anda benar atau salah, lalu klik "Soal Selanjutnya"!</p>
+    <div class="quiz-container">
+      <div class="question active" id="q1">
+        <h3>1. Apa fungsi utama dari protokol TCP/IP dalam jaringan komputer?</h3>
+        <div class="options">
+          <div class="option" data-correct="false">A. Mengatur tampilan halaman web</div>
+          <div class="option" data-correct="true">B. Memastikan pengiriman data yang andal antara perangkat</div>
+          <div class="option" data-correct="false">C. Mengenkripsi data untuk keamanan</div>
+          <div class="option" data-correct="false">D. Mengelola alamat IP secara otomatis</div>
+        </div>
+        <div class="feedback" id="feedback1"></div>
+      </div>
+
+      <div class="question" id="q2">
+        <h3>2. Apa yang dimaksud dengan DNS (Domain Name System)?</h3>
+        <div class="options">
+          <div class="option" data-correct="true">A. Sistem untuk mengubah alamat IP menjadi nama domain yang mudah diingat</div>
+          <div class="option" data-correct="false">B. Protokol untuk mentransfer file melalui internet</div>
+          <div class="option" data-correct="false">C. Jaringan sosial untuk berbagi data</div>
+          <div class="option" data-correct="false">D. Perangkat keras untuk menyimpan data jaringan</div>
+        </div>
+        <div class="feedback" id="feedback2"></div>
+      </div>
+
+      <div class="question" id="q3">
+        <h3>3. Protokol apa yang digunakan untuk mengirim email melalui internet?</h3>
+        <div class="options">
+          <div class="option" data-correct="false">A. HTTP</div>
+          <div class="option" data-correct="false">B. FTP</div>
+          <div class="option" data-correct="true">C. SMTP</div>
+          <div class="option" data-correct="false">D. TCP</div>
+        </div>
+        <div class="feedback" id="feedback3"></div>
+      </div>
+
+      <div class="question" id="q4">
+        <h3>4. Apa perbedaan utama antara LAN dan WAN?</h3>
+        <div class="options">
+          <div class="option" data-correct="true">A. LAN lebih cepat, WAN lebih luas cakupannya</div>
+          <div class="option" data-correct="false">B. LAN menggunakan kabel, WAN nirkabel</div>
+          <div class="option" data-correct="false">C. LAN untuk rumah, WAN untuk perusahaan</div>
+          <div class="option" data-correct="false">D. LAN gratis, WAN berbayar</div>
+        </div>
+        <div class="feedback" id="feedback4"></div>
+      </div>
+
+      <div class="question" id="q5">
+        <h3>5. Apa fungsi dari router dalam jaringan komputer?</h3>
+        <div class="options">
+          <div class="option" data-correct="false">A. Menyimpan data sementara</div>
+          <div class="option" data-correct="true">B. Mengarahkan paket data antar jaringan</div>
+          <div class="option" data-correct="false">C. Mengenkripsi koneksi internet</div>
+          <div class="option" data-correct="false">D. Menampilkan halaman web</div>
+        </div>
+        <div class="feedback" id="feedback5"></div>
+      </div>
+
+      <div class="question" id="q6">
+        <h3>6. Apa yang dimaksud dengan bandwidth dalam konteks internet?</h3>
+        <div class="options">
+          <div class="option" data-correct="true">A. Jumlah data yang dapat dikirim per detik</div>
+          <div class="option" data-correct="false">B. Kecepatan prosesor komputer</div>
+          <div class="option" data-correct="false">C. Kapasitas penyimpanan hard drive</div>
+          <div class="option" data-correct="false">D. Jumlah perangkat terhubung ke jaringan</div>
+        </div>
+        <div class="feedback" id="feedback6"></div>
+      </div>
+
+      <div class="question" id="q7">
+        <h3>7. Protokol mana yang digunakan untuk browsing web?</h3>
+        <div class="options">
+          <div class="option" data-correct="false">A. POP3</div>
+          <div class="option" data-correct="true">B. HTTP/HTTPS</div>
+          <div class="option" data-correct="false">C. SSH</div>
+          <div class="option" data-correct="false">D. ICMP</div>
+        </div>
+        <div class="feedback" id="feedback7"></div>
+      </div>
+
+      <div class="question" id="q8">
+        <h3>8. Apa itu firewall dalam jaringan komputer?</h3>
+        <div class="options">
+          <div class="option" data-correct="false">A. Perangkat untuk mempercepat koneksi internet</div>
+          <div class="option" data-correct="true">B. Sistem keamanan yang memblokir akses tidak sah</div>
+          <div class="option" data-correct="false">C. Alat untuk mengukur kecepatan jaringan</div>
+          <div class="option" data-correct="false">D. Server untuk menyimpan file</div>
+        </div>
+        <div class="feedback" id="feedback8"></div>
+      </div>
+
+      <div class="question" id="q9">
+        <h3>9. Apa peran dari ISP (Internet Service Provider)?</h3>
+        <div class="options">
+          <div class="option" data-correct="false">A. Membuat perangkat keras jaringan</div>
+          <div class="option" data-correct="true">B. Menyediakan akses internet ke pengguna</div>
+          <div class="option" data-correct="false">C. Mengembangkan aplikasi web</div>
+          <div class="option" data-correct="false">D. Mengelola server DNS global</div>
+        </div>
+        <div class="feedback" id="feedback9"></div>
+      </div>
+
+      <div class="question" id="q10">
+        <h3>10. Apa yang terjadi jika terjadi kegagalan dalam protokol ARP?</h3>
+        <div class="options">
+          <div class="option" data-correct="false">A. Email tidak dapat dikirim</div>
+          <div class="option" data-correct="true">B. Komputer tidak dapat menemukan alamat MAC dari IP</div>
+          <div class="option" data-correct="false">C. Halaman web tidak dimuat</div>
+          <div class="option" data-correct="false">D. Koneksi internet terputus sepenuhnya</div>
+        </div>
+        <div class="feedback" id="feedback10"></div>
+      </div>
+
+      <div class="score" id="score">Skor Anda: 0/10</div>
+      <button class="btn next-btn" id="nextBtn" onclick="nextQuestion()">Soal Selanjutnya</button>
+      <button class="btn" onclick="resetQuiz()">Reset Kuis</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Alvian Taek (23111065)
+  </footer>
+
+  <script>
+    let score = 0;
+    let currentQuestion = 1;
+    const totalQuestions = 10;
+
+    document.querySelectorAll('.option').forEach(option => {
+      option.addEventListener('click', function() {
+        const question = this.closest('.question');
+        const feedback = question.querySelector('.feedback');
+        const options = question.querySelectorAll('.option');
+
+        // Disable further clicks on this question
+        options.forEach(opt => opt.style.pointerEvents = 'none');
+
+        if (this.dataset.correct === 'true') {
+          this.classList.add('correct');
+          feedback.textContent = 'Benar! 🎉';
+          feedback.style.color = '#4CAF50';
+          score++;
+        } else {
+          this.classList.add('incorrect');
+          feedback.textContent = 'Salah! ❌ Jawaban benar adalah: ' + question.querySelector('[data-correct="true"]').textContent;
+          feedback.style.color = '#f44336';
+        }
+
+        feedback.style.display = 'block';
+        document.getElementById('score').textContent = `Skor Anda: ${score}/${totalQuestions}`;
+
+        // Show next button if not the last question
+        if (currentQuestion < totalQuestions) {
+          document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+      });
+    });
+
+    function nextQuestion() {
+      document.getElementById('q' + currentQuestion).classList.remove('active');
+      currentQuestion++;
+      document.getElementById('q' + currentQuestion).classList.add('active');
+      document.getElementById('nextBtn').style.display = 'none';
+    }
+
+    function resetQuiz() {
+      score = 0;
+      currentQuestion = 1;
+      document.getElementById('score').textContent = `Skor Anda: 0/${totalQuestions}`;
+      document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+      document.getElementById('q1').classList.add('active');
+      document.querySelectorAll('.option').forEach(option => {
+        option.classList.remove('correct', 'incorrect');
+        option.style.pointerEvents = 'auto';
+      });
+      document.querySelectorAll('.feedback').forEach(fb => {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      });
+      document.getElementById('nextBtn').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas - Jaringan Komputer dan Internet Kelas XII</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #E7F2EF;
+      color: #19183B;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #708993;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    nav ul li a:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    /* CONTENT SECTION */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(180deg, #E7F2EF 0%, #A1C2BD 80%);
+      color: #19183B;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #19183B;
+      margin-bottom: 30px;
+    }
+
+    .tugas-list {
+      max-width: 800px;
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .tugas-list h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #19183B;
+    }
+
+    .tugas-list ol {
+      list-style: decimal;
+      padding-left: 20px;
+    }
+
+    .tugas-list li {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #2c2c4a;
+    }
+
+    .tugas-list li strong {
+      color: #19183B;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #19183B;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .content h1 {
+        font-size: 36px;
+      }
+
+      .tugas-list {
+        text-align: center;
+      }
+
+      .tugas-list ol {
+        padding-left: 0;
+        list-style: none;
+      }
+
+      .tugas-list li {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🌐 Jaringan Komputer</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tujuan.html">Tujuan Pembelajaran</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="game.html">Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENT SECTION -->
+  <section class="content">
+    <h1>Tugas</h1>
+    <div class="tugas-list">
+      <h2>Daftar Tugas</h2>
+      <ol>
+        <li><strong>Menggambar Topologi Jaringan:</strong> Gambarlah topologi jaringan LAN sederhana dengan minimal 5 perangkat (komputer, router, switch). Jelaskan fungsi masing-masing komponen.</li>
+        <li><strong>Identifikasi Jenis Jaringan:</strong> Berikan contoh nyata dari LAN, MAN, dan WAN di sekitar Anda. Jelaskan perbedaannya berdasarkan cakupan dan penggunaan.</li>
+        <li><strong>Manfaat Jaringan dalam Kehidupan:</strong> Tulislah esai singkat (200-300 kata) tentang bagaimana jaringan komputer mempengaruhi aspek kehidupan sehari-hari, seperti pendidikan, bisnis, dan komunikasi.</li>
+        <li><strong>Simulasi Jaringan:</strong> Gunakan software simulasi jaringan (seperti Cisco Packet Tracer) untuk membuat skenario jaringan sederhana dan jelaskan langkah-langkahnya.</li>
+        <li><strong>Diskusi Kelompok:</strong> Diskusikan dengan kelompok tentang risiko keamanan dalam jaringan komputer dan cara mengatasinya. Buatlah presentasi singkat.</li>
+      </ol>
+      <p><em>Silakan kerjakan tugas di atas dan kumpulkan sesuai instruksi guru. Jika ada pertanyaan, hubungi pengajar.</em></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Alvian Taek (23111065)
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi - Jaringan Komputer dan Internet Kelas XII</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #E7F2EF;
+      color: #19183B;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #708993;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    nav ul li a:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    /* CONTENT SECTION */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(180deg, #E7F2EF 0%, #A1C2BD 80%);
+      color: #19183B;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #19183B;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #708993;
+      color: #fff;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      background-color: #A1C2BD;
+      color: #19183B;
+    }
+
+    #materi {
+      max-width: 800px;
+      text-align: left;
+      display: none; /* Hidden by default */
+    }
+
+    #materi h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #19183B;
+    }
+
+    #materi p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #2c2c4a;
+    }
+
+    #materi ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    #materi ul li {
+      margin-bottom: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #19183B;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .content h1 {
+        font-size: 36px;
+      }
+
+      #materi {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🌐 Jaringan Komputer</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tujuan.html">Tujuan Pembelajaran</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="game.html">Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENT SECTION -->
+  <section class="content">
+    <h1>Materi</h1>
+    <a href="#materi" class="btn" onclick="document.getElementById('materi').style.display='block'; this.style.display='none';">Klik di sini untuk melihat materi</a>
+    <a href="https://static.perangkat-ajar.belajar.id/Buku%20Murid%20Informatika%20-%20Informatika%20Semester%201%20Bab%204%20-%20Fase%20E.pdf" class="btn" target="_blank">Lihat Buku</a>
+    <div id="materi">
+      <h2>Konsep Dasar Jaringan Komputer</h2>
+      <p>Jaringan komputer adalah kumpulan perangkat keras dan perangkat lunak yang saling terhubung untuk berbagi sumber daya dan informasi. Konsep dasar meliputi:</p>
+      <ul>
+        <li>Node: Perangkat yang terhubung dalam jaringan, seperti komputer, server, atau router.</li>
+        <li>Link: Koneksi fisik atau nirkabel antara node.</li>
+        <li>Protokol: Aturan yang mengatur komunikasi dalam jaringan, seperti TCP/IP.</li>
+      </ul>
+
+      <h2>Jenis-Jenis Jaringan Komputer</h2>
+      <p>Ada beberapa jenis jaringan berdasarkan cakupan dan fungsinya:</p>
+      <ul>
+        <li><strong>LAN (Local Area Network):</strong> Jaringan lokal yang mencakup area kecil, seperti rumah atau kantor.</li>
+        <li><strong>MAN (Metropolitan Area Network):</strong> Jaringan yang mencakup area kota atau metropolitan.</li>
+        <li><strong>WAN (Wide Area Network):</strong> Jaringan yang mencakup area luas, seperti internet global.</li>
+      </ul>
+
+      <h2>Peran dan Manfaat Jaringan Komputer</h2>
+      <p>Jaringan komputer memainkan peran penting dalam kehidupan sehari-hari:</p>
+      <ul>
+        <li>Berbagi sumber daya: File, printer, dan internet dapat dibagikan antar pengguna.</li>
+        <li>Komunikasi: Email, video call, dan media sosial memungkinkan interaksi jarak jauh.</li>
+        <li>Efisiensi bisnis: Meningkatkan produktivitas melalui kolaborasi dan akses data real-time.</li>
+        <li>Pendidikan: Akses ke informasi dan pembelajaran online.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Alvian Taek (23111065)
+  </footer>
+
+  <script>
+    // Simple script to show materi on button click
+    // Note: This is basic; for better UX, consider using more advanced JS or CSS transitions
+  </script>
+
+</body>
+</html>

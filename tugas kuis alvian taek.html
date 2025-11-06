@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Sistem Informasi 💾</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-top: 30px;
+      text-shadow: 2px 3px 6px rgba(0,0,0,0.4);
+    }
+    .question {
+      margin: 30px;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .options button {
+      display: block;
+      margin: 12px auto;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      background-color: #00b4d8;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      transition: 0.3s;
+      width: 60%;
+      max-width: 400px;
+    }
+    .options button:hover {
+      background-color: #0077b6;
+      transform: scale(1.05);
+    }
+    .timer, .score {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    .timer { color: #ffea00; }
+    #progressBar {
+      width: 90%;
+      height: 12px;
+      background-color: #ccc;
+      border-radius: 5px;
+      margin: 20px auto;
+    }
+    #progressBar div {
+      height: 100%;
+      background-color: #00b4d8;
+      width: 0%;
+      border-radius: 5px;
+    }
+    .correct { color: #00ff88; font-weight: bold; }
+    .incorrect { color: #ff4d4d; font-weight: bold; }
+    #result {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .highscore {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #ffb703;
+    }
+    button#restart {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      background: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button#restart:hover {
+      background: #1e88e5;
+      transform: scale(1.05);
+    }
+    @media (max-width: 600px) {
+      .options button {
+        width: 80%;
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Kuis Sistem Informasi 💻</h1>
+  <div id="quiz">
+    <div class="score">Skor: <span id="currentScore">0</span></div>
+    <div class="timer">Waktu: <span id="timeLeft"></span> detik</div>
+    <div id="progressBar"><div id="progress"></div></div>
+    <div class="question"></div>
+    <div class="options"></div>
+  </div>
+  <div id="result" style="display:none;">
+    <h2>🎉 Kuis Selesai!</h2>
+    <p id="score"></p>
+    <p class="highscore" id="highScore"></p>
+    <button id="restart" onclick="restartGame()">Main Lagi 🔁</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Apa yang dimaksud dengan Sistem Informasi?",
+        options: [
+          "Kumpulan perangkat keras untuk bermain game",
+          "Kumpulan komponen untuk mengumpulkan, mengolah, dan menyebarkan informasi",
+          "Aplikasi untuk membuat dokumen",
+          "Teknik jaringan komputer"
+        ],
+        correct: 1,
+        timeLimit: 10,
+      },
+      {
+        question: "Komponen utama dalam sistem informasi terdiri dari?",
+        options: [
+          "Manusia, teknologi, data, prosedur, perangkat keras & perangkat lunak",
+          "Hanya komputer dan data",
+          "Perangkat keras dan internet",
+          "Server dan pengguna"
+        ],
+        correct: 0,
+        timeLimit: 10,
+      },
+      {
+        question: "Salah satu tujuan utama sistem informasi adalah?",
+        options: [
+          "Menghambat proses bisnis",
+          "Meningkatkan efisiensi dan pengambilan keputusan",
+          "Menambah beban kerja karyawan",
+          "Menghapus data pengguna"
+        ],
+        correct: 1,
+        timeLimit: 10,
+      },
+      {
+        question: "ERP dalam sistem informasi berarti?",
+        options: [
+          "Enterprise Resource Planning",
+          "Electronic Resource Program",
+          "Enhanced Retail Platform",
+          "Enterprise Routing Protocol"
+        ],
+        correct: 0,
+        timeLimit: 10,
+      },
+      {
+        question: "Contoh sistem informasi di bidang pendidikan adalah?",
+        options: [
+          "Sistem Informasi Akademik (SIAKAD)",
+          "Aplikasi belanja online",
+          "Media sosial",
+          "Aplikasi musik"
+        ],
+        correct: 0,
+        timeLimit: 10,
+      },
+      {
+        question: "Manfaat utama dari sistem informasi manajemen adalah?",
+        options: [
+          "Menyediakan informasi untuk pengambilan keputusan",
+          "Menghapus semua data lama",
+          "Mengurangi kapasitas server",
+          "Meningkatkan beban jaringan"
+        ],
+        correct: 0,
+        timeLimit: 10,
+      },
+      {
+        question: "Sistem informasi akuntansi digunakan untuk?",
+        options: [
+          "Mengatur laporan keuangan dan transaksi",
+          "Mengatur jadwal rapat",
+          "Mengelola jadwal pelajaran",
+          "Mengirim pesan antar pengguna"
+        ],
+        correct: 0,
+        timeLimit: 10,
+      },
+      {
+        question: "Data mentah yang diolah menjadi informasi disebut?",
+        options: [
+          "Informasi",
+          "Output",
+          "Input",
+          "Proses"
+        ],
+        correct: 3,
+        timeLimit: 10,
+      },
+      {
+        question: "Sistem Informasi Geografis (SIG) digunakan untuk?",
+        options: [
+          "Mengelola data lokasi dan peta",
+          "Mengatur data keuangan",
+          "Mengirim pesan singkat",
+          "Membuat dokumen"
+        ],
+        correct: 0,
+        timeLimit: 10,
+      },
+      {
+        question: "Sistem informasi yang membantu manajemen tingkat atas disebut?",
+        options: [
+          "Executive Information System (EIS)",
+          "Transaction Processing System (TPS)",
+          "Decision Support System (DSS)",
+          "Office Automation System (OAS)"
+        ],
+        correct: 0,
+        timeLimit: 10,
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let timer;
+    let highScore = localStorage.getItem("highScoreSI") || 0;
+
+    function showQuestion() {
+      const questionElement = document.querySelector(".question");
+      const optionsElement = document.querySelector(".options");
+      const timeLeftElement = document.getElementById("timeLeft");
+      const currentScoreDisplay = document.getElementById("currentScore");
+      const progressBar = document.getElementById("progress");
+
+      if (currentQuestion < questions.length) {
+        const q = questions[currentQuestion];
+        let timeLeft = q.timeLimit;
+
+        questionElement.textContent = q.question;
+        optionsElement.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.textContent = option;
+          button.onclick = () => {
+            clearInterval(timer);
+            checkAnswer(index);
+          };
+          optionsElement.appendChild(button);
+        });
+
+        timeLeftElement.textContent = timeLeft;
+        let progress = 0;
+        timer = setInterval(() => {
+          timeLeft--;
+          timeLeftElement.textContent = timeLeft;
+          progress = ((q.timeLimit - timeLeft) / q.timeLimit) * 100;
+          progressBar.style.width = progress + "%";
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            showFeedback(false);
+            currentQuestion++;
+            setTimeout(showQuestion, 1000);
+          }
+        }, 1000);
+
+        currentScoreDisplay.textContent = score;
+      } else {
+        endGame();
+      }
+    }
+
+    function checkAnswer(index) {
+      const correct = index === questions[currentQuestion].correct;
+      if (correct) score++;
+      showFeedback(correct);
+      currentQuestion++;
+      setTimeout(showQuestion, 1000);
+    }
+
+    function showFeedback(isCorrect) {
+      const feedback = document.createElement("div");
+      feedback.classList.add(isCorrect ? "correct" : "incorrect");
+      feedback.textContent = isCorrect ? "✅ Jawaban benar!" : "❌ Jawaban salah!";
+      document.body.appendChild(feedback);
+      setTimeout(() => feedback.remove(), 800);
+    }
+
+    function endGame() {
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("score").textContent = `Skor akhir Anda: ${score}/${questions.length}`;
+
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem("highScoreSI", highScore);
+      }
+
+      document.getElementById("highScore").textContent = `🏆 Skor Tertinggi: ${highScore}`;
+    }
+
+    function restartGame() {
+      currentQuestion = 0;
+      score = 0;
+      document.getElementById("quiz").style.display = "block";
+      document.getElementById("result").style.display = "none";
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
